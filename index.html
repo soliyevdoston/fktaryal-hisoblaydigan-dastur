@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Faktorial kalkulyatori</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card" aria-labelledby="title">
+        <header class="header">
+          <div class="brand" aria-hidden="true">n!</div>
+          <div>
+            <h1 id="title">Faktorial kalkulyatori</h1>
+            <p class="subtitle">
+              Katta sonlar uchun <span class="kbd">BigInt</span> ishlatiladi.
+            </p>
+          </div>
+        </header>
+
+        <form id="form" class="grid" autocomplete="off" novalidate>
+          <label class="field">
+            <span class="label">n (0 dan katta yoki teng, butun son)</span>
+            <div class="control">
+              <input
+                id="nInput"
+                name="n"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                placeholder="Masalan: 25"
+                aria-describedby="hint"
+                required
+              />
+              <button id="clearBtn" type="button" class="btn btn-ghost" title="Tozalash">
+                Tozalash
+              </button>
+            </div>
+            <small id="hint" class="hint">
+              Maslahat: <span class="kbd">Enter</span> bosib hisoblang.
+            </small>
+          </label>
+
+          <div class="options">
+            <label class="check">
+              <input id="summaryToggle" type="checkbox" checked />
+              <span>Natijani qisqa ko‘rsatish (katta sonlarda tavsiya)</span>
+            </label>
+            <label class="check">
+              <input id="liveToggle" type="checkbox" checked />
+              <span>Hisoblash jarayonini ko‘rsatish</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="calcBtn" type="submit" class="btn btn-primary">Hisoblash</button>
+            <button id="cancelBtn" type="button" class="btn btn-ghost" disabled>Bekor qilish</button>
+            <button id="copyBtn" type="button" class="btn btn-ghost" disabled>Nusxa olish</button>
+          </div>
+        </form>
+
+        <div class="progressWrap" aria-hidden="false">
+          <div class="progressMeta">
+            <span id="status" class="status">Tayyor</span>
+            <span id="progressText" class="progressText"></span>
+          </div>
+          <div class="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div id="progressFill" class="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <section class="output" aria-label="Natija">
+          <div class="outputHeader">
+            <h2>Natija</h2>
+            <span id="meta" class="meta"></span>
+          </div>
+          <pre id="result" class="result" aria-live="polite"></pre>
+        </section>
+
+        <footer class="footer">
+          <span class="muted">
+            Cheklov: <span class="kbd">0 ≤ n ≤ 20000</span>
+          </span>
+          <span class="muted">© Lokal (internet kerak emas)</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="./factorial.js" defer></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
